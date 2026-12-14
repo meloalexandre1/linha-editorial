@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linha Editorial — Mundo Empreendedor</title>
+<meta name="description" content="Linha editorial do Mundo Empreendedor: pilares, lente, banco de ideias e calendário de posts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;--line:rgba(217,222,229,.14);--card:rgba(255,255,255,.04);--green:#1FA855;--amber:#E8A33D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:36px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(32px,6vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+h2{font-family:'Montserrat',sans-serif;font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15}
+.lead{color:var(--grey);font-size:16px;line-height:1.65;margin:18px 0 8px;max-width:700px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:26px}
+.card>h2{margin-bottom:6px}
+.hint{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:680px){.grid,.grid3{grid-template-columns:1fr}}
+label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block}
+input,select,textarea{width:100%;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:13px 14px;color:var(--off);font-family:inherit;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-light)}
+select option{background:var(--navy);color:var(--off)}
+textarea{resize:vertical;min-height:70px;line-height:1.55}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:14px 22px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:var(--green)} .btn.whats:hover{background:#25C05F}
+.btn.small{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.danger{background:transparent;border:1px solid rgba(232,120,120,.5);color:#F0A3A3}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.saved-note{color:var(--muted);font-size:13px;margin-left:auto}
+.pillar,.idea,.post{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.pillar-num{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--blue-light);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.lens{background:linear-gradient(135deg,rgba(23,75,222,.22),rgba(23,75,222,.05));border:1px solid rgba(127,166,255,.4);border-radius:16px;padding:22px;margin-top:16px}
+.lens textarea{background:transparent;border:none;padding:0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,3.4vw,25px);line-height:1.45;color:var(--off);min-height:80px}
+.fmt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.fmt{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--grey);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left;line-height:1.4}
+.fmt small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:4px}
+.fmt.active{border-color:var(--blue-light);background:rgba(23,75,222,.18);color:var(--off)}
+.generated{border:1px solid rgba(127,166,255,.45);background:rgba(23,75,222,.1);border-radius:16px;padding:22px;margin-top:18px}
+.generated h3{font-family:'Montserrat',sans-serif;font-size:20px;line-height:1.35;margin:8px 0}
+.generated p,.generated li{color:var(--grey);line-height:1.7;font-size:15px}
+.generated ul,.generated ol{padding-left:20px;margin:8px 0}
+.generated .lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--blue-light);font-weight:800;margin-top:16px}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 10px;border:1px solid rgba(127,166,255,.45);color:var(--blue-light)}
+.badge.status-ideia{border-color:rgba(154,167,188,.5);color:var(--muted)}
+.badge.status-roteiro{border-color:rgba(232,163,61,.6);color:var(--amber)}
+.badge.status-pronto{border-color:rgba(91,217,138,.6);color:#5BD98A}
+.badge.status-agendado{border-color:rgba(127,166,255,.7);color:var(--blue-light)}
+.badge.status-publicado{background:var(--blue);color:#fff;border-color:var(--blue)}
+.post-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.post-date{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px}
+.post-date small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:2px}
+.post h3{font-family:'Montserrat',sans-serif;font-size:18px;line-height:1.4;margin:10px 0 6px}
+.post p{color:var(--grey);font-size:14px;line-height:1.65;white-space:pre-wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.week-head{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--blue-light);letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin:24px 0 2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi b{display:block;font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;color:var(--blue-light);margin-top:4px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+#printReport{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#0B1423}
+  .wrap>*{display:none!important}
+  #printReport{display:block!important}
+  #printReport .p-brand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px}
+  #printReport .p-rule{width:56px;height:4px;background:#174BDE;margin:10px 0;border-radius:2px}
+  #printReport h1{font-size:30px;margin:14px 0 6px}
+  #printReport h1 em{color:#174BDE}
+  #printReport h2{font-size:17px;margin:22px 0 10px}
+  #printReport p,#printReport li{color:#3A465C;line-height:1.65;font-size:13px}
+  #printReport .p-lens{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#0B1423;background:#F5F5F2;border:1px solid #D9DEE5;border-radius:12px;padding:16px}
+  #printReport table{width:100%;border-collapse:collapse;font-size:13px}
+  #printReport th,#printReport td{border-bottom:1px solid #D9DEE5;padding:8px 6px;text-align:left;vertical-align:top}
+  #printReport th{color:#5A6A85;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  #printReport section{break-inside:avoid}
+  #printReport .p-foot{margin-top:28px;color:#5A6A85;font-size:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Linha Editorial</div>
+</header>
+
+<div class="ctx">Conteúdo · Seg / Qua / Sex · 19h30</div>
+<h1>Vitrine que prova.<br>Conteúdo com <em>direção</em>.</h1>
+<p class="lead">A linha editorial da casa: três pilares, uma lente e um calendário enxuto que a operação sustenta toda semana. Gere a pauta, monte o roteiro, agende — sem depender de gravação e sem inventar resultado.</p>
+<div class="toolbar"><span class="saved-note" id="savedNote" style="margin-left:0"></span></div>
+
+<section class="card">
+  <h2>Marca e <em>lente editorial</em></h2>
+  <p class="hint">Tudo que o perfil publica passa pela lente — e termina nela. A marca fala como marca: nenhum nome representa a casa.</p>
+  <div class="grid">
+    <div><label for="marca">Marca / empresa</label><input type="text" id="marca"></div>
+    <div><label for="handle">Perfil</label><input type="text" id="handle" placeholder="@perfil"></div>
+  </div>
+  <label style="margin-top:18px">Lente editorial (a frase que filtra todo post)</label>
+  <div class="lens"><textarea id="lente"></textarea></div>
+</section>
+
+<section class="card">
+  <h2>Os três <em>pilares</em></h2>
+  <p class="hint">Direção gera demanda, Prova sustenta a confiança de quem está decidindo, Pertencimento constrói a referência local. Edite nome, papel e assuntos de cada um.</p>
+  <div id="pillars"></div>
+</section>
+
+<section class="card">
+  <h2>Gerador de <em>pautas</em></h2>
+  <p class="hint">Digite um tema, escolha o formato e o pilar. O gerador monta a pauta com gancho, estrutura e legenda no padrão da casa — você refina e salva no banco de ideias ou manda direto para o calendário.</p>
+  <label for="tema">Tema</label>
+  <input type="text" id="tema" placeholder="Ex.: margem que vaza, vitrine abaixo da entrega, dono apagando incêndio">
+  <label style="margin-top:18px">Formato</label>
+  <div class="fmt-grid" id="formats"></div>
+  <div class="grid" style="margin-top:16px">
+    <div><label for="genPilar">Pilar</label><select id="genPilar"></select></div>
+    <div><label for="genPalavra">Palavra-chave do comentário</label><input type="text" id="genPalavra" placeholder="Ex.: MARGEM"></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn" id="btnGenerate">Gerar pauta</button>
+    <button class="btn ghost" id="btnVariation" style="display:none">Outra variação</button>
+  </div>
+  <div id="generated"></div>
+</section>
+
+<section class="card">
+  <h2>Banco de <em>ideias</em></h2>
+  <p class="hint">Garimpo da semana: assuntos candidatos, brigas e dúvidas de comentário viram pauta aqui antes de virar post.</p>
+  <div id="ideas"></div>
+</section>
+
+<section class="card">
+  <h2>Calendário — seg, qua e sex, <em>19h30</em></h2>
+  <p class="hint">Constância vence volume: três posts por semana, toda semana. Nunca dois carrosséis seguidos — o formato de respiro alterna o ritmo.</p>
+  <div class="kpis" id="statusKpis"></div>
+  <div class="grid" style="margin-top:18px">
+    <div><label for="filterStatus">Filtrar por status</label>
+      <select id="filterStatus"><option value="">Todos</option><option value="ideia">Ideia</option><option value="roteiro">Roteiro</option><option value="pronto">Pronto</option><option value="agendado">Agendado</option><option value="publicado">Publicado</option></select></div>
+    <div><label for="filterPilar">Filtrar por pilar</label><select id="filterPilar"><option value="">Todos</option></select></div>
+  </div>
+  <div id="calendar"></div>
+</section>
+
+<section class="card" id="postFormCard">
+  <h2 id="postFormTitle">Novo <em>post</em></h2>
+  <p class="hint">Preencha e salve no calendário. Para editar um post existente, clique em "Editar" nele.</p>
+  <input type="hidden" id="postId">
+  <label for="postTitulo">Título / gancho</label>
+  <input type="text" id="postTitulo" placeholder="A frase que abre o post">
+  <div class="grid" style="margin-top:16px">
+    <div><label for="postData">Data</label><input type="date" id="postData"></div>
+    <div><label for="postHora">Horário</label><input type="time" id="postHora" value="19:30"></div>
+    <div><label for="postFormato">Formato</label><select id="postFormato"></select></div>
+    <div><label for="postPilar">Pilar</label><select id="postPilar"></select></div>
+    <div><label for="postStatus">Status</label>
+      <select id="postStatus"><option value="ideia">Ideia</option><option value="roteiro">Roteiro</option><option value="pronto">Pronto</option><option value="agendado">Agendado</option><option value="publicado">Publicado</option></select></div>
+    <div><label for="postPalavra">Palavra-chave</label><input type="text" id="postPalavra" placeholder="Ex.: VITRINE"></div>
+  </div>
+  <label style="margin-top:16px" for="postRoteiro">Roteiro / estrutura</label>
+  <textarea id="postRoteiro" placeholder="Slides, sequência ou texto do post"></textarea>
+  <label style="margin-top:16px" for="postLegenda">Legenda</label>
+  <textarea id="postLegenda" placeholder="Dois parágrafos: siga o perfil + afirmação com palavra-chave"></textarea>
+  <div class="toolbar">
+    <button class="btn" id="btnSavePost">Salvar post</button>
+    <button class="btn ghost" id="btnCancelEdit" style="display:none">Cancelar edição</button>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="btn" id="btnPdf">Baixar PDF / Imprimir</button>
+  <a class="btn whats" id="btnWhats" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+</div>
+
+<footer>
+  <div>Mundo Empreendedor · Negócios conectados. Crescimento com direção.</div>
+  <div>SERVIR · ENTREGAR · PERTENCER</div>
+</footer>
+<div id="printReport"></div>
+</div>
+
+<script>
+'use strict';
+var LS_KEY='mundo_linha_editorial_v1';
+var FORMATS=[
+  {id:'carrossel',nome:'Carrossel provocativo',desc:'Confronto lado a lado, lente no fecho'},
+  {id:'tweet-foto',nome:'Tweet com foto',desc:'Frase de convicção sobre imagem real'},
+  {id:'tweet-neutro',nome:'Tweet fundo neutro',desc:'Card limpo, uma frase, respiro do feed'},
+  {id:'vitrine',nome:'Vitrine',desc:'Método, bastidor e grandiosidade da casa'},
+  {id:'educativo',nome:'Educativo',desc:'Ensina o dono a enxergar o vazamento'}
+];
+var STATUS=['ideia','roteiro','pronto','agendado','publicado'];
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function nextWeekday(target){var d=new Date();d.setHours(12,0,0,0);var diff=(target-d.getDay()+7)%7;if(diff===0)diff=7;d.setDate(d.getDate()+diff);return iso(d);}
+function defaultState(){return{
+  marca:'Mundo Empreendedor',handle:'@mundoempreendedor.hub',
+  lente:'Empresa boa não precisa de mais esforço. Precisa de direção, margem e cultura para crescer sem depender do dono.',
+  pillars:[
+    {id:'direcao',nome:'Direção',papel:'Autoridade: ensina o dono a enxergar onde a margem vaza — posicionamento, vitrine e sistema de vendas.',assuntos:'Dinheiro que entra e não sobra; concorrente pior vendendo mais; preço × valor; dono como gargalo de tudo.',palavra:'MARGEM'},
+    {id:'prova',nome:'Prova',papel:'Resultado: bastidor de diagnóstico, número real e o método em ação. Sem inventar nada — número só real e conferido.',assuntos:'Achismo × número na mesa; antes/depois de vitrine; o que um diagnóstico encontra na primeira sessão.',palavra:'DIAGNÓSTICO'},
+    {id:'pertencimento',nome:'Pertencimento',papel:'Movimento: empresários da cidade e região crescendo juntos. Quem entra, entra para um movimento — não para um fornecedor.',assuntos:'Cidade pequena × ambição grande; empresa de família; cultura que segura o time; SERVIR · ENTREGAR · PERTENCER na prática.',palavra:'REGISTRO'}
+  ],
+  ideas:[],
+  posts:[
+    {id:uid(),titulo:'O cliente compra do concorrente pior × porque ele parece maior',data:nextWeekday(1),hora:'19:30',formato:'carrossel',pilar:'direcao',status:'ideia',palavra:'VITRINE',roteiro:'Slides 1–4: confronto lado a lado. Slide 5: a quebra. Slides 6–10: a lente (vitrine abaixo da entrega é margem vazando em silêncio). Slide 11: filtro + palavra-chave.',legenda:''},
+    {id:uid(),titulo:'Empresa local não perde para o concorrente maior. Perde para o concorrente mais fácil de encontrar.',data:nextWeekday(3),hora:'19:30',formato:'tweet-neutro',pilar:'direcao',status:'ideia',palavra:'',roteiro:'Uma frase só, card claro, fecho em afirmação. Sem palavra-chave: convicção e alcance.',legenda:''},
+    {id:uid(),titulo:'Achismo do dono × número na mesa',data:nextWeekday(5),hora:'19:30',formato:'carrossel',pilar:'prova',status:'ideia',palavra:'DIAGNÓSTICO',roteiro:'Bastidor de diagnóstico: o que a primeira sessão encontra quando a empresa é lida inteira, sem expor cliente. Número só real e conferido.',legenda:''}
+  ]
+};}
+var S=defaultState();
+try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&p.pillars)S=p;}}catch(e){}
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtNome(id){var f=FORMATS.find(function(x){return x.id===id;});return f?f.nome:id;}
+function pilarNome(id){var p=S.pillars.find(function(x){return x.id===id;});return p?p.nome:id;}
+var saveTimer=null;
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
+  $('savedNote').textContent='Salvo automaticamente neste aparelho às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(save,300);}
+
+/* ---------- marca, lente, pilares ---------- */
+function bindBrand(){
+  [['marca','marca'],['handle','handle'],['lente','lente']].forEach(function(pair){
+    var el=$(pair[0]);el.value=S[pair[1]];
+    el.oninput=function(){S[pair[1]]=el.value;saveSoon();updateWhats();};
+  });
+}
+function renderPillars(){
+  $('pillars').innerHTML=S.pillars.map(function(p,i){
+    return '<div class="pillar"><div class="pillar-num">Pilar '+(i+1)+'</div>'+
+    '<div class="grid" style="margin-top:10px"><div><label>Nome do pilar</label><input type="text" data-pilar-nome="'+i+'" value="'+esc(p.nome)+'"></div>'+
+    '<div><label>Palavra-chave padrão</label><input type="text" data-pilar-palavra="'+i+'" value="'+esc(p.palavra)+'"></div></div>'+
+    '<label style="margin-top:14px">Papel na vitrine</label><textarea data-pilar-papel="'+i+'">'+esc(p.papel)+'</textarea>'+
+    '<label style="margin-top:14px">Assuntos que abrem post</label><textarea data-pilar-assuntos="'+i+'">'+esc(p.assuntos)+'</textarea></div>';
+  }).join('');
+  [['nome','data-pilar-nome'],['palavra','data-pilar-palavra'],['papel','data-pilar-papel'],['assuntos','data-pilar-assuntos']].forEach(function(f){
+    document.querySelectorAll('['+f[1]+']').forEach(function(el){el.oninput=function(){
+      S.pillars[+el.getAttribute(f[1])][f[0]]=el.value;saveSoon();
+      if(f[0]==='nome')renderPilarSelects();
+    };});
+  });
+  renderPilarSelects();
+}
+function renderPilarSelects(){
+  var opts=S.pillars.map(function(p){return '<option value="'+p.id+'">'+esc(p.nome)+'</option>';}).join('');
+  ['genPilar','postPilar'].forEach(function(id){var v=$(id).value;$(id).innerHTML=opts;if(v)$(id).value=v;});
+  var fv=$('filterPilar').value;
+  $('filterPilar').innerHTML='<option value="">Todos</option>'+opts;
+  $('filterPilar').value=fv;
+  syncPalavra();
+}
+function syncPalavra(){
+  var p=S.pillars.find(function(x){return x.id===$('genPilar').value;});
+  if(p&&!$('genPalavra').dataset.touched)$('genPalavra').value=p.palavra||'';
+}
+
+/* ---------- gerador de pautas ---------- */
+var genFormat='carrossel',genVariation=0,lastGenerated=null;
+function renderFormats(){
+  $('formats').innerHTML=FORMATS.map(function(f){
+    return '<button type="button" class="fmt'+(f.id===genFormat?' active':'')+'" data-fmt="'+f.id+'">'+f.nome+'<small>'+f.desc+'</small></button>';
+  }).join('');
+  document.querySelectorAll('[data-fmt]').forEach(function(el){el.onclick=function(){genFormat=el.dataset.fmt;genVariation=0;renderFormats();};});
+}
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function generate(tema,formato,pilarId,palavra,v){
+  var t=tema.trim().replace(/\.$/,'');var T=cap(t);var p=pilarNome(pilarId);
+  var legendaBase='Primeiro: siga '+(S.handle||'@mundoempreendedor.hub')+' — direção, margem e cultura para empresa que já entrega e quer crescer sem depender do dono.';
+  var g={formato:formato,pilar:pilarId,palavra:palavra||'',tema:t};
+  if(formato==='carrossel'){
+    var ganchos=[
+      T+' × o que a sua vitrine mostra',
+      'Você entrega bem. O mercado enxerga outra coisa: '+t,
+      T+': o problema não é esforço, é direção'
+    ];
+    g.titulo=ganchos[v%ganchos.length];
+    g.estrutura=['Slides 1–4 · Confrontos: fato contra fato sobre "'+t+'", uma frase por lado, imagem nos slides de comparação. Cada slide sobe a aposta.',
+      'Slide 5 · A quebra: muda o layout, aparece o autor — a marca lê o tema com a lente dela.',
+      'Slides 6–10 · A lente: porquê → caso → exceção → princípio → síntese, terminando em margem, direção e cultura.',
+      'Slide 7 ou 8 · O produto costurado na narrativa como diagnóstico, nunca bloco de propaganda solto.',
+      'Slide 11 · O filtro: convite amarrado ao tema. Só se identifica o dono que vende e não vê sobrar.'];
+    g.legenda=legendaBase+'\n\n'+T+' não se resolve com mais esforço. Se resolve com direção.'+(palavra?' Comente '+palavra+' e a gente conversa no direct sobre onde isso está vazando na sua empresa.':'');
+    g.nota='Número só com fonte conferida (órgão, pesquisa, ano). Conta ilustrativa se rotula como exemplo, nunca como dado.';
+  }else if(formato==='tweet-foto'||formato==='tweet-neutro'){
+    var frases=[
+      T+'. E é exatamente aí que a margem vaza.',
+      'Empresa boa não perde por falta de esforço. Perde em '+t+'.',
+      T+' não é problema de marketing. É problema de direção.'
+    ];
+    g.titulo=frases[v%frases.length];
+    g.estrutura=[formato==='tweet-foto'
+      ?'Foto real de bastidor (operação, mesa, número — cliente só com autorização) com a frase em destaque. Legibilidade conferida no celular, sem faixa preta atrás do texto.'
+      :'Card claro, fundo neutro, nome da marca e perfil no topo como num tweet. Uma palavra ou trecho em azul quando a frase pede.',
+      'Uma ideia, uma frase, fecho em afirmação. Se precisar de segundo parágrafo, vira carrossel.',
+      'Sem palavra-chave: este formato é convicção e alcance. Quem converte é o carrossel.'];
+    g.legenda='Legenda curta ou nenhuma: a frase já disse tudo.';
+    g.nota='Teste da casa: se tirar o @, ainda dá para saber que é a marca? Se qualquer perfil postaria, reescreva.';
+  }else if(formato==='vitrine'){
+    var vit=[
+      'Agenda fechada. Lista de espera aberta.',
+      T+': é assim que a casa trabalha',
+      'Não estamos aceitando empresas novas agora — e isso é método, não pose'
+    ];
+    g.titulo=vit[v%vit.length];
+    g.estrutura=['Abertura de grandiosidade: método, bastidor ou entrega real ligada a "'+t+'", sem inventar cliente nem resultado.',
+      'Mostre o tamanho da operação: processo, número verdadeiro da casa, mesa de trabalho, entrega saindo.',
+      'Escassez com elegância (modelo editável): "Agenda fechada pelos próximos dois meses. Não estamos aceitando empresas novas agora. Lista de espera aberta para o próximo ciclo — quem quer entrar, entra na lista."',
+      'Fecho na lente: profundidade antes de volume. Quem quer entrar, entra para um movimento.'];
+    g.legenda=legendaBase+'\n\nProfundidade antes de volume: agenda fechada, lista de espera aberta para o próximo ciclo.'+(palavra?' Comente '+palavra+' para entrar na lista.':'');
+    g.nota='Case só com resultado real, período e fonte — e cliente nomeado só com autorização. Sem resultado real, não se inventa case, número nem depoimento.';
+  }else{ /* educativo */
+    var edu=[
+      'Como enxergar '+t+' antes de ele comer sua margem',
+      T+': o passo a passo que o dono precisa dominar',
+      'O erro em '+t+' que toda empresa local comete'
+    ];
+    g.titulo=edu[v%edu.length];
+    g.estrutura=['Abertura pelo assunto que interessa a qualquer dono, não pelo nicho: a dor de "'+t+'" em linguagem simples.',
+      'Desenvolvimento em passos curtos e aplicáveis, um por slide ou bloco, com exemplo rotulado como exemplo.',
+      'A lente no fecho: o que isso muda em margem, direção e cultura — educar sem virar dica solta.',
+      'Convite amarrado ao tema, com palavra-chave para o direct qualificar.'];
+    g.legenda=legendaBase+'\n\nQuem decide com número não depende de sorte — nem de apagar incêndio.'+(palavra?' Comente '+palavra+' e a gente conversa no direct.':'');
+    g.nota='Entregue ouro de verdade e deixe o passo a passo completo para a conversa: o post constrói autoridade, o direct qualifica.';
+  }
+  g.roteiro=g.estrutura.join('\n');
+  return g;
+}
+function renderGenerated(){
+  var box=$('generated');
+  if(!lastGenerated){box.innerHTML='';$('btnVariation').style.display='none';return;}
+  var g=lastGenerated;
+  $('btnVariation').style.display='';
+  box.innerHTML='<div class="generated"><span class="badge">'+fmtNome(g.formato)+'</span> <span class="badge">'+esc(pilarNome(g.pilar))+'</span>'+
+    '<div class="lbl">Gancho</div><h3>'+esc(g.titulo)+'</h3>'+
+    '<div class="lbl">Estrutura</div><ol>'+g.estrutura.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>'+
+    '<div class="lbl">Legenda modelo</div><p style="white-space:pre-wrap">'+esc(g.legenda)+'</p>'+
+    '<div class="lbl">Régua da casa</div><p>'+esc(g.nota)+'</p>'+
+    '<div class="toolbar"><button class="btn small" id="btnSaveIdea">Salvar no banco de ideias</button>'+
+    '<button class="btn ghost small" id="btnToCalendar">Mandar para o calendário</button></div></div>';
+  $('btnSaveIdea').onclick=function(){
+    S.ideas.unshift({id:uid(),titulo:g.titulo,formato:g.formato,pilar:g.pilar,palavra:g.palavra,roteiro:g.roteiro,legenda:g.legenda,tema:g.tema});
+    save();renderIdeas();
+  };
+  $('btnToCalendar').onclick=function(){fillPostForm({titulo:g.titulo,formato:g.formato,pilar:g.pilar,palavra:g.palavra,roteiro:g.roteiro,legenda:g.legenda,status:'ideia',data:nextSlot(),hora:'19:30'});};
+}
+function nextSlot(){
+  var taken={};S.posts.forEach(function(p){taken[p.data]=true;});
+  var d=new Date();d.setHours(12,0,0,0);
+  for(var i=1;i<60;i++){var x=new Date(d);x.setDate(d.getDate()+i);
+    if([1,3,5].indexOf(x.getDay())>=0&&!taken[iso(x)])return iso(x);}
+  return nextWeekday(1);
+}
+
+/* ---------- banco de ideias ---------- */
+function renderIdeas(){
+  $('ideas').innerHTML=S.ideas.length?S.ideas.map(function(idea){
+    return '<div class="idea"><h3 style="font-family:Montserrat,sans-serif;font-size:17px;line-height:1.4">'+esc(idea.titulo)+'</h3>'+
+    '<div class="badges"><span class="badge">'+fmtNome(idea.formato)+'</span><span class="badge">'+esc(pilarNome(idea.pilar))+'</span>'+
+    (idea.palavra?'<span class="badge">'+esc(idea.palavra)+'</span>':'')+'</div>'+
+    '<div class="toolbar"><button class="btn ghost small" data-idea-calendar="'+idea.id+'">Mandar para o calendário</button>'+
+    '<button class="btn danger small" data-idea-del="'+idea.id+'">Excluir</button></div></div>';
+  }).join(''):'<p class="hint" style="margin:0">Nenhuma ideia guardada ainda. Gere uma pauta acima e salve aqui.</p>';
+  document.querySelectorAll('[data-idea-calendar]').forEach(function(el){el.onclick=function(){
+    var idea=S.ideas.find(function(x){return x.id===el.dataset.ideaCalendar;});
+    if(idea)fillPostForm({titulo:idea.titulo,formato:idea.formato,pilar:idea.pilar,palavra:idea.palavra,roteiro:idea.roteiro,legenda:idea.legenda,status:'ideia',data:nextSlot(),hora:'19:30'});
+  };});
+  document.querySelectorAll('[data-idea-del]').forEach(function(el){el.onclick=function(){
+    S.ideas=S.ideas.filter(function(x){return x.id!==el.dataset.ideaDel;});save();renderIdeas();
+  };});
+}
+
+/* ---------- calendário / CRUD de posts ---------- */
+function fmtData(dataStr){
+  if(!dataStr)return'Sem data';
+  var d=new Date(dataStr+'T12:00:00');
+  return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+}
+function weekLabel(dataStr){
+  var d=new Date(dataStr+'T12:00:00');var day=(d.getDay()+6)%7;
+  var mon=new Date(d);mon.setDate(d.getDate()-day);
+  var fri=new Date(mon);fri.setDate(mon.getDate()+4);
+  return 'Semana de '+mon.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' a '+fri.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+}
+function renderCalendar(){
+  var counts={};STATUS.forEach(function(s){counts[s]=0;});
+  S.posts.forEach(function(p){if(counts[p.status]!=null)counts[p.status]++;});
+  $('statusKpis').innerHTML=STATUS.map(function(s){
+    return '<div class="kpi"><small>'+s+'</small><b>'+counts[s]+'</b></div>';
+  }).join('');
+  var fs=$('filterStatus').value,fp=$('filterPilar').value;
+  var posts=S.posts.filter(function(p){return(!fs||p.status===fs)&&(!fp||p.pilar===fp);})
+    .sort(function(a,b){return (a.data+a.hora).localeCompare(b.data+b.hora);});
+  if(!posts.length){$('calendar').innerHTML='<p class="hint" style="margin-top:18px">Nenhum post aqui. Gere uma pauta ou cadastre o primeiro abaixo.</p>';updateWhats();return;}
+  var html='',lastWeek='';
+  posts.forEach(function(p){
+    var wk=p.data?weekLabel(p.data):'Sem data';
+    if(wk!==lastWeek){html+='<div class="week-head">'+esc(wk)+'</div>';lastWeek=wk;}
+    html+='<div class="post"><div class="post-head"><div class="post-date">'+fmtData(p.data)+' · '+esc(p.hora||'19:30')+'<small>'+fmtNome(p.formato)+' · '+esc(pilarNome(p.pilar))+'</small></div>'+
+    '<span class="badge status-'+p.status+'">'+p.status+'</span></div>'+
+    '<h3>'+esc(p.titulo)+'</h3>'+
+    (p.roteiro?'<p>'+esc(p.roteiro)+'</p>':'')+
+    (p.legenda?'<p style="margin-top:10px"><b style="color:var(--off)">Legenda:</b>\n'+esc(p.legenda)+'</p>':'')+
+    '<div class="badges">'+(p.palavra?'<span class="badge">Palavra-chave: '+esc(p.palavra)+'</span>':'')+'</div>'+
+    '<div class="toolbar"><button class="btn ghost small" data-post-edit="'+p.id+'">Editar</button>'+
+    '<button class="btn ghost small" data-post-next="'+p.id+'">Avançar status</button>'+
+    '<button class="btn danger small" data-post-del="'+p.id+'">Excluir</button></div></div>';
+  });
+  $('calendar').innerHTML=html;
+  document.querySelectorAll('[data-post-edit]').forEach(function(el){el.onclick=function(){
+    var p=S.posts.find(function(x){return x.id===el.dataset.postEdit;});if(p)fillPostForm(p);
+  };});
+  document.querySelectorAll('[data-post-next]').forEach(function(el){el.onclick=function(){
+    var p=S.posts.find(function(x){return x.id===el.dataset.postNext;});
+    if(p){var i=STATUS.indexOf(p.status);if(i<STATUS.length-1)p.status=STATUS[i+1];save();renderCalendar();}
+  };});
+  document.querySelectorAll('[data-post-del]').forEach(function(el){el.onclick=function(){
+    if(confirm('Excluir este post do calendário?')){S.posts=S.posts.filter(function(x){return x.id!==el.dataset.postDel;});save();renderCalendar();}
+  };});
+  updateWhats();
+}
+function fillPostForm(p){
+  $('postId').value=p.id||'';
+  $('postTitulo').value=p.titulo||'';
+  $('postData').value=p.data||nextSlot();
+  $('postHora').value=p.hora||'19:30';
+  $('postFormato').value=p.formato||'carrossel';
+  $('postPilar').value=p.pilar||S.pillars[0].id;
+  $('postStatus').value=p.status||'ideia';
+  $('postPalavra').value=p.palavra||'';
+  $('postRoteiro').value=p.roteiro||'';
+  $('postLegenda').value=p.legenda||'';
+  $('postFormTitle').innerHTML=p.id?'Editar <em>post</em>':'Novo <em>post</em> no calendário';
+  $('btnCancelEdit').style.display='';
+  $('postFormCard').scrollIntoView({behavior:'smooth'});
+  $('postTitulo').focus();
+}
+function clearPostForm(){
+  $('postId').value='';$('postTitulo').value='';$('postData').value=nextSlot();$('postHora').value='19:30';
+  $('postStatus').value='ideia';$('postPalavra').value='';$('postRoteiro').value='';$('postLegenda').value='';
+  $('postFormTitle').innerHTML='Novo <em>post</em>';$('btnCancelEdit').style.display='none';
+}
+function summaryText(){
+  var lines=['*Linha Editorial — '+S.marca+'*','Lente: '+S.lente,'','Pilares: '+S.pillars.map(function(p){return p.nome;}).join(' · '),'','Próximos posts (seg/qua/sex, 19h30):'];
+  var upcoming=S.posts.filter(function(p){return p.status!=='publicado';})
+    .sort(function(a,b){return (a.data+a.hora).localeCompare(b.data+b.hora);}).slice(0,6);
+  if(upcoming.length)upcoming.forEach(function(p){lines.push('• '+fmtData(p.data)+' '+p.hora+' — '+p.titulo+' ['+fmtNome(p.formato)+' · '+pilarNome(p.pilar)+' · '+p.status+']');});
+  else lines.push('• Nenhum post planejado.');
+  var counts={};STATUS.forEach(function(s){counts[s]=S.posts.filter(function(p){return p.status===s;}).length;});
+  lines.push('','Status: '+STATUS.map(function(s){return s+' '+counts[s];}).join(' · '));
+  lines.push('Banco de ideias: '+S.ideas.length+' pauta(s) guardada(s).');
+  return lines.join('\n');
+}
+function updateWhats(){$('btnWhats').href='https://wa.me/?text='+encodeURIComponent(summaryText());}
+function buildPrint(){
+  var posts=S.posts.slice().sort(function(a,b){return (a.data+a.hora).localeCompare(b.data+b.hora);});
+  var html='<div class="p-brand">'+esc(S.marca)+'</div><div class="p-rule"></div><p>'+esc(S.handle)+' · Linha editorial · gerado em '+new Date().toLocaleDateString('pt-BR')+'</p>'+
+  '<h1>Linha <em>Editorial</em></h1><div class="p-lens">'+esc(S.lente)+'</div>'+
+  '<section><h2>Pilares</h2><table><tr><th>Pilar</th><th>Papel</th><th>Assuntos que abrem</th><th>Palavra-chave</th></tr>'+
+  S.pillars.map(function(p){return '<tr><td><b>'+esc(p.nome)+'</b></td><td>'+esc(p.papel)+'</td><td>'+esc(p.assuntos)+'</td><td>'+esc(p.palavra)+'</td></tr>';}).join('')+'</table></section>'+
+  '<section><h2>Calendário — seg, qua e sex, 19h30</h2>'+
+  (posts.length?'<table><tr><th>Data</th><th>Post</th><th>Formato</th><th>Pilar</th><th>Status</th></tr>'+
+    posts.map(function(p){return '<tr><td>'+fmtData(p.data)+' '+esc(p.hora)+'</td><td><b>'+esc(p.titulo)+'</b>'+(p.palavra?'<br>Palavra-chave: '+esc(p.palavra):'')+'</td><td>'+fmtNome(p.formato)+'</td><td>'+esc(pilarNome(p.pilar))+'</td><td>'+p.status+'</td></tr>';}).join('')+'</table>'
+    :'<p>Nenhum post planejado.</p>')+'</section>'+
+  '<section><h2>Banco de ideias</h2>'+
+  (S.ideas.length?'<ul>'+S.ideas.map(function(i){return '<li><b>'+esc(i.titulo)+'</b> — '+fmtNome(i.formato)+' · '+esc(pilarNome(i.pilar))+'</li>';}).join('')+'</ul>'
+    :'<p>Nenhuma ideia guardada.</p>')+'</section>'+
+  '<div class="p-foot">'+esc(S.marca)+' · SERVIR · ENTREGAR · PERTENCER</div>';
+  $('printReport').innerHTML=html;
+}
+
+/* ---------- ligação ---------- */
+$('postFormato').innerHTML=FORMATS.map(function(f){return '<option value="'+f.id+'">'+f.nome+'</option>';}).join('');
+$('genPilar').onchange=syncPalavra;
+$('genPalavra').oninput=function(){$('genPalavra').dataset.touched='1';};
+$('btnGenerate').onclick=function(){
+  var tema=$('tema').value.trim();
+  if(!tema){$('tema').focus();$('tema').placeholder='Digite um tema para gerar a pauta';return;}
+  genVariation=0;
+  lastGenerated=generate(tema,genFormat,$('genPilar').value,$('genPalavra').value.trim().toUpperCase(),genVariation);
+  renderGenerated();
+};
+$('btnVariation').onclick=function(){
+  genVariation++;
+  lastGenerated=generate($('tema').value,genFormat,$('genPilar').value,$('genPalavra').value.trim().toUpperCase(),genVariation);
+  renderGenerated();
+};
+$('filterStatus').onchange=renderCalendar;
+$('filterPilar').onchange=renderCalendar;
+$('btnSavePost').onclick=function(){
+  var titulo=$('postTitulo').value.trim();
+  if(!titulo){$('postTitulo').focus();return;}
+  var data={titulo:titulo,data:$('postData').value,hora:$('postHora').value||'19:30',formato:$('postFormato').value,
+    pilar:$('postPilar').value,status:$('postStatus').value,palavra:$('postPalavra').value.trim().toUpperCase(),
+    roteiro:$('postRoteiro').value,legenda:$('postLegenda').value};
+  var id=$('postId').value;
+  if(id){var p=S.posts.find(function(x){return x.id===id;});if(p)Object.assign(p,data);}
+  else S.posts.push(Object.assign({id:uid()},data));
+  save();clearPostForm();renderCalendar();
+  $('calendar').scrollIntoView({behavior:'smooth'});
+};
+$('btnCancelEdit').onclick=clearPostForm;
+$('btnPdf').onclick=function(){buildPrint();window.print();};
+window.addEventListener('beforeprint',buildPrint);
+
+bindBrand();renderPillars();renderFormats();renderIdeas();clearPostForm();renderCalendar();
+</script>
+</body>
+</html>
